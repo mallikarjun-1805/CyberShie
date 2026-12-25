@@ -1,167 +1,178 @@
 
-document.addEventListener("DOMContentLoaded", () => {
-    const questions = [
-        {
-            question: "What should you do before opening an unfamiliar link?",
-            options: [
-                "Open it immediately",
-                "Check the website address",
-                "Share it with friends",
-                "Enter your password"
-            ],
-            answer: 1,
-            explanation: "Always inspect unfamiliar links before opening them."
-        },
-        {
-            question: "Should you share an OTP with someone claiming to be bank staff?",
-            options: [
-                "Yes, if they ask politely",
-                "Only during the day",
-                "No, never share an OTP",
-                "Only through a phone call"
-            ],
-            answer: 2,
-            explanation: "Never disclose your OTP to anyone."
-        },
-        {
-            question: "Which is a common warning sign of a phishing message?",
-            options: [
-                "Unexpected urgent account warning",
-                "A normal school announcement",
-                "A message from a known friend",
-                "A regular weather update"
-            ],
-            answer: 0,
-            explanation: "Unexpected urgency and account threats are common warning signs."
-        },
-        {
-            question: "What does HTTPS indicate?",
-            options: [
-                "The website is guaranteed safe",
-                "The connection is encrypted",
-                "The website cannot be hacked",
-                "The website is government-owned"
-            ],
-            answer: 1,
-            explanation: "HTTPS encrypts the connection but does not guarantee that a website is trustworthy."
-        },
-        {
-            question: "What should you do if a message asks for an unexpected payment?",
-            options: [
-                "Pay immediately",
-                "Click the message link",
-                "Verify through an official channel",
-                "Share your banking details"
-            ],
-            answer: 2,
-            explanation: "Verify payment requests independently through official channels."
-        }
-    ];
-
-    let current = 0;
-    let score = 0;
-    let answered = false;
-
-    const questionElement = document.getElementById("quizQuestion");
-    const optionsElement = document.getElementById("quizOptions");
-    const feedbackElement = document.getElementById("quizFeedback");
-    const progressElement = document.getElementById("quizProgress");
-    const scoreElement = document.getElementById("quizScore");
-    const progressBar = document.getElementById("quizProgressBar");
-    const nextButton = document.getElementById("nextQuestionBtn");
-    const restartButton = document.getElementById("restartQuizBtn");
-
-    function showQuestion() {
-        answered = false;
-
-        const question = questions[current];
-
-        progressElement.textContent =
-            `Question ${current + 1} of ${questions.length}`;
-
-        scoreElement.textContent = `Score: ${score}`;
-
-        progressBar.style.width =
-            `${((current + 1) / questions.length) * 100}%`;
-
-        questionElement.textContent = question.question;
-        feedbackElement.textContent = "";
-
-        nextButton.hidden = true;
-        restartButton.hidden = true;
-
-        optionsElement.innerHTML = "";
-
-        question.options.forEach((option, index) => {
-            const button = document.createElement("button");
-
-            button.className = "quiz-option";
-            button.textContent = option;
-
-            button.addEventListener("click", () => {
-                selectAnswer(index);
-            });
-
-            optionsElement.appendChild(button);
-        });
+const quizQuestions = [
+    {
+        question: "What should you do before opening an unfamiliar link?",
+        options: [
+            "Open it immediately",
+            "Check the website address carefully",
+            "Share it with everyone",
+            "Enter your password"
+        ],
+        answer: 1,
+        explanation: "Always inspect unfamiliar links before opening them."
+    },
+    {
+        question: "Should you share your OTP with someone who calls unexpectedly?",
+        options: [
+            "Yes",
+            "Only with strangers",
+            "No",
+            "Only if they sound official"
+        ],
+        answer: 2,
+        explanation: "Never share your OTP with another person."
+    },
+    {
+        question: "Which is a common warning sign of a scam?",
+        options: [
+            "An unexpected prize with an urgent payment request",
+            "A known school website",
+            "A saved contact",
+            "A normal news article"
+        ],
+        answer: 0,
+        explanation: "Unexpected prizes combined with payment pressure can be suspicious."
+    },
+    {
+        question: "What does HTTPS indicate?",
+        options: [
+            "The website is always genuine",
+            "The connection is encrypted",
+            "The website cannot be hacked",
+            "The website is government approved"
+        ],
+        answer: 1,
+        explanation: "HTTPS encrypts the connection, but it does not guarantee that a website is trustworthy."
+    },
+    {
+        question: "What should you do if a message asks for your banking password?",
+        options: [
+            "Reply with the password",
+            "Click its link",
+            "Ignore the request and verify through official channels",
+            "Forward the message"
+        ],
+        answer: 2,
+        explanation: "Never provide banking passwords through unexpected messages."
     }
+];
 
-    function selectAnswer(index) {
-        if (answered) return;
+let currentQuestion = 0;
+let quizScore = 0;
+let answered = false;
 
-        answered = true;
+const quizQuestionElement = document.getElementById("quizQuestion");
+const quizOptionsElement = document.getElementById("quizOptions");
+const quizProgressElement = document.getElementById("quizProgress");
+const quizScoreElement = document.getElementById("quizScore");
+const quizProgressBar = document.getElementById("quizProgressBar");
+const quizFeedback = document.getElementById("quizFeedback");
+const nextQuestionButton = document.getElementById("nextQuestionBtn");
+const restartQuizButton = document.getElementById("restartQuizBtn");
 
-        const question = questions[current];
-        const buttons = optionsElement.querySelectorAll("button");
+function loadQuestion() {
+    const item = quizQuestions[currentQuestion];
 
-        buttons.forEach((button, i) => {
-            button.disabled = true;
+    answered = false;
 
-            if (i === question.answer) {
-                button.classList.add("correct");
-            }
+    quizQuestionElement.textContent = item.question;
+    quizProgressElement.textContent =
+        `Question ${currentQuestion + 1} of ${quizQuestions.length}`;
 
-            if (i === index && index !== question.answer) {
-                button.classList.add("incorrect");
-            }
+    quizScoreElement.textContent = `Score: ${quizScore}`;
+    quizProgressBar.style.width =
+        `${((currentQuestion + 1) / quizQuestions.length) * 100}%`;
+
+    quizFeedback.textContent = "";
+    nextQuestionButton.hidden = true;
+    restartQuizButton.hidden = true;
+
+    quizOptionsElement.innerHTML = "";
+
+    item.options.forEach(function (option, index) {
+        const button = document.createElement("button");
+
+        button.className = "quiz-option";
+        button.textContent = option;
+
+        button.addEventListener("click", function () {
+            selectAnswer(index);
         });
 
-        if (index === question.answer) {
-            score++;
-            feedbackElement.textContent =
-                "Correct! " + question.explanation;
-        } else {
-            feedbackElement.textContent =
-                "Not quite. " + question.explanation;
+        quizOptionsElement.appendChild(button);
+    });
+}
+
+function selectAnswer(selectedIndex) {
+    if (answered) return;
+
+    answered = true;
+
+    const item = quizQuestions[currentQuestion];
+    const buttons = quizOptionsElement.querySelectorAll("button");
+
+    buttons.forEach(function (button, index) {
+        button.disabled = true;
+
+        if (index === item.answer) {
+            button.classList.add("correct");
         }
 
-        scoreElement.textContent = `Score: ${score}`;
-
-        if (current === questions.length - 1) {
-            nextButton.hidden = true;
-            restartButton.hidden = false;
-
-            questionElement.textContent = "Quiz completed!";
-
-            feedbackElement.textContent +=
-                ` Final score: ${score}/${questions.length}.`;
-        } else {
-            nextButton.hidden = false;
-        }
-    }
-
-    nextButton.addEventListener("click", () => {
-        if (current < questions.length - 1) {
-            current++;
-            showQuestion();
+        if (index === selectedIndex && selectedIndex !== item.answer) {
+            button.classList.add("incorrect");
         }
     });
 
-    restartButton.addEventListener("click", () => {
-        current = 0;
-        score = 0;
-        showQuestion();
-    });
+    if (selectedIndex === item.answer) {
+        quizScore++;
+        quizFeedback.textContent = "Correct! " + item.explanation;
+    } else {
+        quizFeedback.textContent = "Not quite. " + item.explanation;
+    }
 
-    showQuestion();
-});
+    quizScoreElement.textContent = `Score: ${quizScore}`;
+
+    if (currentQuestion < quizQuestions.length - 1) {
+        nextQuestionButton.hidden = false;
+    } else {
+        showFinalScore();
+    }
+}
+
+function showFinalScore() {
+    quizQuestionElement.textContent = "Quiz Completed!";
+
+    quizProgressElement.textContent = "All questions completed";
+
+    quizProgressBar.style.width = "100%";
+
+    quizFeedback.textContent =
+        `Your final score is ${quizScore} out of ${quizQuestions.length}.`;
+
+    nextQuestionButton.hidden = true;
+    restartQuizButton.hidden = false;
+}
+
+function nextQuestion() {
+    if (currentQuestion < quizQuestions.length - 1) {
+        currentQuestion++;
+        loadQuestion();
+    }
+}
+
+function restartQuiz() {
+    currentQuestion = 0;
+    quizScore = 0;
+    answered = false;
+    loadQuestion();
+}
+
+if (nextQuestionButton) {
+    nextQuestionButton.addEventListener("click", nextQuestion);
+}
+
+if (restartQuizButton) {
+    restartQuizButton.addEventListener("click", restartQuiz);
+}
+
+loadQuestion();
