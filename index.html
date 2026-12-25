@@ -4,441 +4,555 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CyberShield - A cybersecurity awareness and suspicious message analysis platform.">
 <title>CyberShield | Digital Safety</title>
 
 <style>
-:root {
-    --bg:#07111f;
-    --surface:#0d1b2d;
-    --border:#203650;
-    --text:#edf5ff;
-    --muted:#91a4bb;
-    --cyan:#39d9e8;
-    --green:#43d6a0;
-    --red:#ff657d;
-    --yellow:#ffca69;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
-* {
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    scroll-behavior:smooth;
+:root {
+    --bg: #07111f;
+    --surface: #0d1b2d;
+    --border: #203650;
+    --text: #edf5ff;
+    --muted: #91a4bb;
+    --cyan: #39d9e8;
+    --green: #43d6a0;
+    --red: #ff657d;
+    --yellow: #ffca69;
 }
 
 body {
-    background:var(--bg);
-    color:var(--text);
-    font-family:Arial,sans-serif;
-    line-height:1.6;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
 }
 
-a {color:inherit;text-decoration:none;}
+button, input, textarea {
+    font: inherit;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVIGATION */
 
 .navbar {
-    position:sticky;
-    top:0;
-    z-index:100;
-    background:#091727;
-    border-bottom:1px solid var(--border);
-    padding:18px 7%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:18px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #091727;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
 }
 
 .brand {
-    font-size:25px;
-    font-weight:bold;
+    font-size: 25px;
+    font-weight: bold;
 }
 
-.brand span {color:var(--cyan);}
+.brand span {
+    color: var(--cyan);
+}
 
 nav {
-    display:flex;
-    flex-wrap:wrap;
-    gap:20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
 nav a {
-    color:var(--muted);
-    font-size:13px;
+    color: var(--muted);
+    font-size: 13px;
 }
 
-nav a:hover {color:var(--cyan);}
+nav a:hover {
+    color: var(--cyan);
+}
+
+/* HERO */
 
 .hero {
-    min-height:550px;
-    padding:90px 9%;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:40px;
-    background:radial-gradient(circle at 80% 40%,#12304b 0%,transparent 40%);
+    min-height: 550px;
+    padding: 90px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: radial-gradient(circle at 80% 40%, #12304b 0%, transparent 40%);
 }
 
-.hero-content {max-width:650px;}
+.hero-content {
+    max-width: 650px;
+}
 
 .eyebrow {
-    color:var(--cyan);
-    font-size:11px;
-    font-weight:bold;
-    letter-spacing:3px;
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
 }
 
 h1 {
-    font-size:clamp(40px,6vw,68px);
-    line-height:1.1;
-    margin:20px 0;
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.1;
+    margin: 20px 0;
 }
 
-h1 span,.section-heading h2 span {color:var(--cyan);}
+h1 span, .section-heading h2 span {
+    color: var(--cyan);
+}
 
-.hero p,.section-heading p {
-    color:var(--muted);
+.hero p, .section-heading p {
+    color: var(--muted);
 }
 
 .hero-buttons {
-    display:flex;
-    flex-wrap:wrap;
-    gap:15px;
-    margin-top:30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
 }
 
 .btn {
-    display:inline-block;
-    padding:12px 20px;
-    border:0;
-    border-radius:7px;
-    font-size:13px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:.2s;
+    display: inline-block;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
 }
 
-.btn:hover {transform:translateY(-2px);}
+.btn:hover {
+    transform: translateY(-2px);
+}
 
 .primary {
-    background:var(--cyan);
-    color:#061522;
+    background: var(--cyan);
+    color: #061522;
 }
 
 .secondary {
-    background:#142941;
-    color:white;
-    border:1px solid var(--border);
+    background: #142941;
+    color: white;
+    border: 1px solid var(--border);
 }
 
 .danger {
-    background:#421c2a;
-    color:var(--red);
+    background: #421c2a;
+    color: var(--red);
 }
 
 .hero-note {
-    margin-top:30px;
-    color:var(--muted);
-    font-size:13px;
+    margin-top: 30px;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 .hero-visual {
-    width:300px;
-    height:300px;
-    display:grid;
-    place-items:center;
-    flex-shrink:0;
+    width: 300px;
+    height: 300px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
 }
 
 .shield-circle {
-    width:220px;
-    height:220px;
-    border:2px solid var(--cyan);
-    border-radius:50%;
-    display:grid;
-    place-items:center;
-    box-shadow:0 0 70px #39d9e822;
+    width: 220px;
+    height: 220px;
+    border: 2px solid var(--cyan);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 70px #39d9e822;
 }
 
 .shield {
-    color:var(--cyan);
-    font-size:120px;
+    color: var(--cyan);
+    font-size: 120px;
 }
+
+/* SECTIONS */
 
 .section {
-    padding:80px 9%;
+    padding: 80px 9%;
 }
 
-.section-heading {margin-bottom:30px;}
+.section-heading {
+    margin-bottom: 30px;
+}
 
 .section-heading h2 {
-    font-size:clamp(30px,4vw,42px);
-    margin:12px 0;
+    font-size: clamp(30px, 4vw, 42px);
+    margin: 12px 0;
 }
 
-.dashboard-banner,.history-header {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-    margin-bottom:20px;
+/* DASHBOARD */
+
+.dashboard-banner, .history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
 }
 
 .dashboard-banner {
-    padding:17px;
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:8px;
+    padding: 17px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
 }
 
 .active-label {
-    color:var(--green);
-    font-size:12px;
+    color: var(--green);
+    font-size: 12px;
 }
 
 .stats-grid {
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:15px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
 }
 
-.stat-card,.tool-card,.history-panel,.tip-card {
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:10px;
-    padding:25px;
+.stat-card, .tool-card, .history-panel, .tip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
 }
 
 .stat-card h3 {
-    font-size:34px;
-    margin:10px 0;
+    font-size: 34px;
+    margin: 10px 0;
 }
 
 .stat-card p {
-    color:var(--muted);
-    font-size:13px;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 .stat-icon {
-    color:var(--cyan);
-    font-size:24px;
+    color: var(--cyan);
+    font-size: 24px;
 }
 
-.warning {color:var(--yellow);}
+.warning {
+    color: var(--yellow);
+}
 
-.scanner-section {background:#091727;}
+/* SCANNERS */
+
+.scanner-section {
+    background: #091727;
+}
 
 label {
-    display:block;
-    margin-bottom:12px;
-    font-weight:bold;
-    font-size:13px;
+    display: block;
+    margin-bottom: 12px;
+    font-weight: bold;
+    font-size: 13px;
 }
 
-input,textarea {
-    width:100%;
-    background:#071522;
-    color:white;
-    border:1px solid var(--border);
-    padding:14px;
-    border-radius:7px;
-    outline:none;
-    font:inherit;
+input, textarea {
+    width: 100%;
+    background: #071522;
+    color: white;
+    border: 1px solid var(--border);
+    padding: 14px;
+    border-radius: 7px;
+    outline: none;
 }
 
-input:focus,textarea:focus {border-color:var(--cyan);}
+input:focus, textarea:focus {
+    border-color: var(--cyan);
+}
 
 textarea {
-    resize:vertical;
-    min-height:140px;
+    resize: vertical;
+    min-height: 140px;
 }
 
 .input-row {
-    display:flex;
-    gap:12px;
+    display: flex;
+    gap: 12px;
 }
 
 .helper {
-    color:var(--muted);
-    font-size:11px;
-    margin-top:10px;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 10px;
 }
 
 .input-footer {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
 .result-box {
-    display:none;
-    margin-top:22px;
-    padding:20px;
-    background:#071522;
-    border:1px solid var(--border);
-    border-radius:8px;
-    overflow-wrap:anywhere;
+    display: none;
+    margin-top: 22px;
+    padding: 20px;
+    background: #071522;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
 }
 
-.result-box.show {display:block;}
+.result-box.show {
+    display: block;
+}
 
-.result-box h3 {margin-bottom:10px;}
+.result-box h3 {
+    margin-bottom: 10px;
+}
 
 .result-box p {
-    color:var(--muted);
-    font-size:13px;
-    margin-top:10px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 10px;
 }
 
 .result-box ul {
-    padding-left:20px;
-    margin-top:10px;
-    color:var(--muted);
-    font-size:13px;
+    padding-left: 20px;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 13px;
 }
 
-.risk-high {color:var(--red)!important;}
-.risk-medium {color:var(--yellow)!important;}
-.risk-low {color:var(--green)!important;}
+.risk-high {
+    color: var(--red) !important;
+}
+
+.risk-medium {
+    color: var(--yellow) !important;
+}
+
+.risk-low {
+    color: var(--green) !important;
+}
+
+/* QUIZ */
 
 .quiz-top {
-    display:flex;
-    justify-content:space-between;
-    color:var(--muted);
-    font-size:13px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 .progress-track {
-    height:5px;
-    background:var(--border);
-    margin:18px 0 25px;
-    border-radius:5px;
-    overflow:hidden;
+    height: 5px;
+    background: var(--border);
+    margin: 18px 0 25px;
+    border-radius: 5px;
+    overflow: hidden;
 }
 
 #quizProgressBar {
-    height:100%;
-    width:20%;
-    background:var(--cyan);
-    transition:.3s;
+    height: 100%;
+    width: 20%;
+    background: var(--cyan);
+    transition: .3s;
 }
 
-.quiz-card h3 {margin-bottom:20px;}
+.quiz-card h3 {
+    margin-bottom: 20px;
+}
 
 .quiz-options {
-    display:grid;
-    gap:10px;
+    display: grid;
+    gap: 10px;
 }
 
 .quiz-option {
-    padding:14px;
-    background:#071522;
-    color:white;
-    border:1px solid var(--border);
-    border-radius:7px;
-    text-align:left;
-    cursor:pointer;
+    padding: 14px;
+    background: #071522;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    text-align: left;
+    cursor: pointer;
 }
 
-.quiz-option:hover:not(:disabled) {border-color:var(--cyan);}
-.quiz-option.correct {border-color:var(--green);color:var(--green);}
-.quiz-option.incorrect {border-color:var(--red);color:var(--red);}
+.quiz-option:hover:not(:disabled) {
+    border-color: var(--cyan);
+}
+
+.quiz-option.correct {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.quiz-option.incorrect {
+    border-color: var(--red);
+    color: var(--red);
+}
 
 #quizFeedback {
-    margin:18px 0;
-    color:var(--muted);
-    font-size:13px;
+    margin: 18px 0;
+    color: var(--muted);
+    font-size: 13px;
 }
 
-#nextQuestionBtn,#restartQuizBtn {margin-top:10px;}
+#nextQuestionBtn, #restartQuizBtn {
+    margin-top: 10px;
+}
+
+/* HISTORY */
 
 .history-item {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-    padding:17px 0;
-    border-top:1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-top: 1px solid var(--border);
 }
 
 .history-item p {
-    font-size:13px;
-    overflow-wrap:anywhere;
+    font-size: 13px;
+    overflow-wrap: anywhere;
 }
 
 .history-meta {
-    color:var(--muted);
-    font-size:11px;
-    margin-top:5px;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
 }
 
 .history-badge {
-    padding:5px 9px;
-    border-radius:5px;
-    font-size:10px;
-    font-weight:bold;
-    white-space:nowrap;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
 }
 
-.badge-high {color:var(--red);background:#421c2a;}
-.badge-medium {color:var(--yellow);background:#40351c;}
-.badge-low {color:var(--green);background:#123c32;}
+.badge-high {
+    color: var(--red);
+    background: #421c2a;
+}
+
+.badge-medium {
+    color: var(--yellow);
+    background: #40351c;
+}
+
+.badge-low {
+    color: var(--green);
+    background: #123c32;
+}
 
 .empty-state {
-    color:var(--muted);
-    padding:20px 0;
-    font-size:13px;
+    color: var(--muted);
+    padding: 20px 0;
+    font-size: 13px;
 }
+
+/* TIPS AND FOOTER */
 
 .tips-grid {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:18px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
 }
 
-.tip-card span {color:var(--cyan);}
-.tip-card h3 {margin:12px 0;}
-.tip-card p {color:var(--muted);font-size:13px;}
+.tip-card span {
+    color: var(--cyan);
+}
+
+.tip-card h3 {
+    margin: 12px 0;
+}
+
+.tip-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
 
 footer {
-    text-align:center;
-    padding:45px 9%;
-    border-top:1px solid var(--border);
+    text-align: center;
+    padding: 45px 9%;
+    border-top: 1px solid var(--border);
 }
 
 footer p {
-    color:var(--muted);
-    font-size:12px;
-    margin-top:10px;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 10px;
 }
 
-[hidden] {display:none!important;}
-
-@media(max-width:900px) {
-    .navbar {align-items:flex-start;flex-direction:column;}
-    .stats-grid {grid-template-columns:repeat(2,1fr);}
-    .hero-visual {transform:scale(.8);}
+[hidden] {
+    display: none !important;
 }
 
-@media(max-width:650px) {
-    .hero {
-        flex-direction:column;
-        align-items:flex-start;
-        padding:65px 7%;
+/* MOBILE */
+
+@media(max-width: 900px) {
+    .navbar {
+        align-items: flex-start;
+        flex-direction: column;
     }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     .hero-visual {
-        align-self:center;
-        transform:scale(.75);
+        transform: scale(.8);
     }
-    .section {padding:60px 7%;}
-    .stats-grid,.tips-grid {grid-template-columns:1fr;}
-    .input-row {flex-direction:column;}
-    .input-footer {align-items:flex-start;}
-    .dashboard-banner,.history-header {
-        align-items:flex-start;
-        flex-direction:column;
+}
+
+@media(max-width: 650px) {
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 65px 7%;
+    }
+
+    .hero-visual {
+        align-self: center;
+        transform: scale(.75);
+    }
+
+    .section {
+        padding: 60px 7%;
+    }
+
+    .stats-grid, .tips-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .input-row {
+        flex-direction: column;
+    }
+
+    .input-footer {
+        align-items: flex-start;
+    }
+
+    .dashboard-banner, .history-header {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
 </style>
@@ -448,6 +562,7 @@ footer p {
 
 <header class="navbar">
     <a href="#home" class="brand">◈ Cyber<span>Shield</span></a>
+
     <nav>
         <a href="#home">Home</a>
         <a href="#dashboard">Dashboard</a>
@@ -460,15 +575,28 @@ footer p {
 
 <main>
 
+<!-- HERO -->
+
 <section class="hero" id="home">
+
     <div class="hero-content">
         <span class="eyebrow">YOUR DIGITAL SAFETY COMPANION</span>
-        <h1>Stay Safe in the <span>Digital World.</span></h1>
-        <p>Identify warning signs in suspicious URLs and scam-like messages while improving your cybersecurity awareness.</p>
+
+        <h1>
+            Stay Safe in the
+            <span>Digital World.</span>
+        </h1>
+
+        <p>
+            Identify warning signs in suspicious URLs and scam-like
+            messages while improving your cybersecurity awareness.
+        </p>
+
         <div class="hero-buttons">
             <a href="#url-scanner" class="btn primary">Scan a URL ↗</a>
             <a href="#message-analyzer" class="btn secondary">Analyze a Message</a>
         </div>
+
         <div class="hero-note">◈ Think Before You Click.</div>
     </div>
 
@@ -477,9 +605,13 @@ footer p {
             <div class="shield">⬡</div>
         </div>
     </div>
+
 </section>
 
+<!-- DASHBOARD -->
+
 <section class="section" id="dashboard">
+
     <div class="section-heading">
         <span class="eyebrow">CYBERSHIELD INTELLIGENCE</span>
         <h2>Your Security <span>Overview</span></h2>
@@ -492,30 +624,38 @@ footer p {
     </div>
 
     <div class="stats-grid">
+
         <div class="stat-card">
             <span class="stat-icon">▤</span>
             <h3 id="totalScans">0</h3>
             <p>Total Scans</p>
         </div>
+
         <div class="stat-card">
             <span class="stat-icon warning">⚠</span>
             <h3 id="highRisk">0</h3>
             <p>High Risk Results</p>
         </div>
+
         <div class="stat-card">
             <span class="stat-icon">↗</span>
             <h3 id="urlScans">0</h3>
             <p>URL Scans</p>
         </div>
+
         <div class="stat-card">
             <span class="stat-icon">✉</span>
             <h3 id="messageScans">0</h3>
             <p>Message Scans</p>
         </div>
+
     </div>
 </section>
 
+<!-- URL SCANNER -->
+
 <section class="section scanner-section" id="url-scanner">
+
     <div class="section-heading">
         <span class="eyebrow">01 / LINK SECURITY</span>
         <h2>URL <span>Scanner</span></h2>
@@ -523,17 +663,32 @@ footer p {
     </div>
 
     <div class="tool-card">
+
         <label for="urlInput">Enter website URL</label>
+
         <div class="input-row">
-            <input id="urlInput" placeholder="https://example.com">
-            <button class="btn primary" id="scanUrlBtn">Analyze URL ↗</button>
+            <input
+                id="urlInput"
+                type="text"
+                placeholder="https://example.com"
+            >
+
+            <button class="btn primary" id="scanUrlBtn">
+                Analyze URL ↗
+            </button>
         </div>
+
         <p class="helper">Enter a website address or domain name.</p>
+
         <div id="urlResult" class="result-box" aria-live="polite"></div>
+
     </div>
 </section>
 
+<!-- MESSAGE ANALYZER -->
+
 <section class="section scanner-section" id="message-analyzer">
+
     <div class="section-heading">
         <span class="eyebrow">02 / MESSAGE SECURITY</span>
         <h2>Message <span>Analyzer</span></h2>
@@ -541,17 +696,34 @@ footer p {
     </div>
 
     <div class="tool-card">
+
         <label for="messageInput">Paste a message to analyze</label>
-        <textarea id="messageInput" maxlength="5000" placeholder="Paste a suspicious message here..."></textarea>
+
+        <textarea
+            id="messageInput"
+            maxlength="5000"
+            placeholder="Paste a suspicious message here..."
+        ></textarea>
+
         <div class="input-footer">
-            <span class="helper">Do not enter passwords, OTPs or private information.</span>
-            <button class="btn primary" id="analyzeMessageBtn">Analyze Message ↗</button>
+            <span class="helper">
+                Do not enter passwords, OTPs or private information.
+            </span>
+
+            <button class="btn primary" id="analyzeMessageBtn">
+                Analyze Message ↗
+            </button>
         </div>
+
         <div id="messageResult" class="result-box" aria-live="polite"></div>
+
     </div>
 </section>
 
+<!-- QUIZ -->
+
 <section class="section" id="quiz">
+
     <div class="section-heading">
         <span class="eyebrow">03 / TEST YOUR KNOWLEDGE</span>
         <h2>Cyber Safety <span>Quiz</span></h2>
@@ -559,20 +731,37 @@ footer p {
     </div>
 
     <div class="tool-card quiz-card">
+
         <div class="quiz-top">
             <span id="quizProgress">Question 1 of 5</span>
             <span id="quizScore">Score: 0</span>
         </div>
-        <div class="progress-track"><div id="quizProgressBar"></div></div>
+
+        <div class="progress-track">
+            <div id="quizProgressBar"></div>
+        </div>
+
         <h3 id="quizQuestion">Loading question...</h3>
+
         <div id="quizOptions" class="quiz-options"></div>
+
         <p id="quizFeedback" aria-live="polite"></p>
-        <button id="nextQuestionBtn" class="btn primary" hidden>Next Question →</button>
-        <button id="restartQuizBtn" class="btn secondary" hidden>Restart Quiz</button>
+
+        <button id="nextQuestionBtn" class="btn primary" hidden>
+            Next Question →
+        </button>
+
+        <button id="restartQuizBtn" class="btn secondary" hidden>
+            Restart Quiz
+        </button>
+
     </div>
 </section>
 
+<!-- HISTORY -->
+
 <section class="section" id="history">
+
     <div class="section-heading">
         <span class="eyebrow">04 / YOUR ACTIVITY</span>
         <h2>Scan <span>History</span></h2>
@@ -580,37 +769,51 @@ footer p {
     </div>
 
     <div class="history-panel">
+
         <div class="history-header">
             <h3>Recent Activity</h3>
-            <button id="clearHistoryBtn" class="btn danger">Clear History</button>
+
+            <button id="clearHistoryBtn" class="btn danger">
+                Clear History
+            </button>
         </div>
+
         <div id="historyList">
             <p class="empty-state">No scans yet.</p>
         </div>
+
     </div>
 </section>
 
+<!-- SAFETY TIPS -->
+
 <section class="section scanner-section">
+
     <div class="section-heading">
         <span class="eyebrow">STAY INFORMED</span>
         <h2>Think Before <span>You Click.</span></h2>
     </div>
+
     <div class="tips-grid">
+
         <div class="tip-card">
             <span>01</span>
             <h3>Verify Links</h3>
             <p>Check website addresses carefully before opening unfamiliar links.</p>
         </div>
+
         <div class="tip-card">
             <span>02</span>
             <h3>Protect Information</h3>
             <p>Never share passwords, OTPs or banking details through suspicious messages.</p>
         </div>
+
         <div class="tip-card">
             <span>03</span>
             <h3>Question Urgency</h3>
             <p>Be careful with unexpected rewards, threats and urgent payment requests.</p>
         </div>
+
     </div>
 </section>
 
@@ -622,10 +825,618 @@ footer p {
     <p>Educational prototype · Rule-based local analysis · © 2026 CyberShield</p>
 </footer>
 
-<script src="js/history.js"></script>
-<script src="js/app.js"></script>
-<script src="js/messageScanner.js"></script>
-<script src="js/quiz.js"></script>
+<script>
+
+/* ==================================
+   1. COMMON FUNCTIONS AND HISTORY
+================================== */
+
+const HISTORY_KEY = "cybershield_history";
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return entities[char];
+    });
+}
+
+function getHistory() {
+    try {
+        const saved = localStorage.getItem(HISTORY_KEY);
+        const data = saved ? JSON.parse(saved) : [];
+
+        return Array.isArray(data) ? data : [];
+    } catch(error) {
+        console.error(error);
+        return [];
+    }
+}
+
+function saveScan(type, input, score, risk, findings) {
+
+    const history = getHistory();
+
+    history.unshift({
+        type: type,
+        input: String(input).slice(0, 500),
+        score: score,
+        risk: risk,
+        findings: findings,
+        date: new Date().toLocaleString()
+    });
+
+    try {
+        localStorage.setItem(
+            HISTORY_KEY,
+            JSON.stringify(history.slice(0, 50))
+        );
+    } catch(error) {
+        console.error("Unable to save history:", error);
+    }
+
+    renderHistory();
+    updateDashboard();
+}
+
+function renderHistory() {
+
+    const container = document.getElementById("historyList");
+    const history = getHistory();
+
+    if(history.length === 0) {
+        container.innerHTML =
+            '<p class="empty-state">No scans yet. Try the URL scanner or message analyzer.</p>';
+        return;
+    }
+
+    container.innerHTML = history.map(function(item) {
+
+        const badge =
+            item.risk === "High" ? "badge-high" :
+            item.risk === "Medium" ? "badge-medium" :
+            "badge-low";
+
+        return `
+            <div class="history-item">
+                <div>
+                    <p><strong>${escapeHTML(item.type)}</strong> — ${escapeHTML(item.input)}</p>
+                    <p class="history-meta">
+                        ${escapeHTML(item.date || "")}
+                        · Score: ${Number(item.score) || 0}/100
+                    </p>
+                </div>
+
+                <span class="history-badge ${badge}">
+                    ${escapeHTML(item.risk)}
+                </span>
+            </div>
+        `;
+
+    }).join("");
+}
+
+function updateDashboard() {
+
+    const history = getHistory();
+
+    document.getElementById("totalScans").textContent = history.length;
+
+    document.getElementById("highRisk").textContent =
+        history.filter(item => item.risk === "High").length;
+
+    document.getElementById("urlScans").textContent =
+        history.filter(item => item.type === "URL").length;
+
+    document.getElementById("messageScans").textContent =
+        history.filter(item => item.type === "Message").length;
+}
+
+document.getElementById("clearHistoryBtn").addEventListener("click", function() {
+
+    if(!confirm("Are you sure you want to clear all scan history?")) {
+        return;
+    }
+
+    localStorage.removeItem(HISTORY_KEY);
+
+    renderHistory();
+    updateDashboard();
+});
+
+
+/* ==================================
+   2. URL SCANNER
+================================== */
+
+document.getElementById("scanUrlBtn").addEventListener("click", analyzeURL);
+
+document.getElementById("urlInput").addEventListener("keydown", function(event) {
+    if(event.key === "Enter") {
+        analyzeURL();
+    }
+});
+
+function analyzeURL() {
+
+    const input = document.getElementById("urlInput").value.trim();
+    const result = document.getElementById("urlResult");
+
+    function display(html) {
+        result.innerHTML = html;
+        result.classList.add("show");
+    }
+
+    if(!input) {
+        display(`
+            <h3 class="risk-medium">Please enter a URL.</h3>
+            <p>Example: https://example.com</p>
+        `);
+        return;
+    }
+
+    let url;
+
+    try {
+
+        const prepared = /^https?:\/\//i.test(input)
+            ? input
+            : "https://" + input;
+
+        url = new URL(prepared);
+
+        if(!["http:", "https:"].includes(url.protocol)) {
+            throw new Error("Invalid protocol");
+        }
+
+        if(!url.hostname || !url.hostname.includes(".")) {
+            throw new Error("Invalid hostname");
+        }
+
+    } catch(error) {
+
+        display(`
+            <h3 class="risk-medium">Invalid URL</h3>
+            <p>Please enter a valid website address, such as example.com.</p>
+        `);
+
+        return;
+    }
+
+    const hostname = url.hostname.toLowerCase();
+    const fullURL = url.href.toLowerCase();
+
+    const findings = [];
+
+    if(url.protocol === "http:") {
+        findings.push("The website uses HTTP instead of HTTPS.");
+    }
+
+    if(/^\d{1,3}(\.\d{1,3}){3}$/.test(hostname)) {
+        findings.push("The address uses an IP address instead of a typical domain name.");
+    }
+
+    if(hostname.includes("xn--")) {
+        findings.push("The domain contains encoded international characters.");
+    }
+
+    if(hostname.split(".").length > 4) {
+        findings.push("The domain contains an unusually large number of subdomains.");
+    }
+
+    if(fullURL.includes("@")) {
+        findings.push("The URL contains an @ character, which can make addresses misleading.");
+    }
+
+    const suspiciousWords = [
+        "login", "verify", "secure", "account",
+        "update", "password", "free", "prize",
+        "claim", "urgent", "wallet"
+    ];
+
+    const matchedWords = suspiciousWords.filter(word =>
+        fullURL.includes(word)
+    );
+
+    if(matchedWords.length > 0) {
+        findings.push(
+            "The URL contains words sometimes used in deceptive links: " +
+            matchedWords.join(", ") + "."
+        );
+    }
+
+    if(hostname.length > 35 && hostname.split(".").length >= 3) {
+        findings.push("The domain name is unusually long or complex.");
+    }
+
+    if(url.port && !["80", "443"].includes(url.port)) {
+        findings.push("The URL uses a non-standard web port.");
+    }
+
+    const score = Math.min(findings.length * 20, 100);
+
+    let risk = "Low";
+    let riskClass = "risk-low";
+
+    if(score >= 60) {
+        risk = "High";
+        riskClass = "risk-high";
+    } else if(score >= 20) {
+        risk = "Medium";
+        riskClass = "risk-medium";
+    }
+
+    if(findings.length === 0) {
+        findings.push("No warning signs from this basic rule-based check were detected.");
+    }
+
+    const list = findings.map(item =>
+        `<li>${escapeHTML(item)}</li>`
+    ).join("");
+
+    display(`
+        <h3 class="${riskClass}">${risk} Risk Indicators</h3>
+
+        <p><strong>Analysis score:</strong> ${score}/100</p>
+
+        <p><strong>Website:</strong> ${escapeHTML(url.href)}</p>
+
+        <p><strong>Findings:</strong></p>
+
+        <ul>${list}</ul>
+
+        <p><strong>Recommendation:</strong>
+        Check the domain carefully. Do not enter passwords, OTPs or banking details on unfamiliar websites.</p>
+
+        <p><strong>Important:</strong>
+        This is a basic educational check, not a verified security verdict.
+        A low score does not prove a website is safe.</p>
+    `);
+
+    saveScan("URL", url.href, score, risk, findings);
+}
+
+
+/* ==================================
+   3. MESSAGE ANALYZER
+================================== */
+
+document.getElementById("analyzeMessageBtn").addEventListener("click", analyzeMessage);
+
+function analyzeMessage() {
+
+    const message = document.getElementById("messageInput").value.trim();
+
+    const result = document.getElementById("messageResult");
+
+    function display(html) {
+        result.innerHTML = html;
+        result.classList.add("show");
+    }
+
+    if(!message) {
+        display(`
+            <h3 class="risk-medium">Please enter a message.</h3>
+            <p>Paste a message to check for common warning signs.</p>
+        `);
+        return;
+    }
+
+    if(message.length < 10) {
+        display(`
+            <h3 class="risk-medium">Message is too short.</h3>
+            <p>Please enter a longer message for analysis.</p>
+        `);
+        return;
+    }
+
+    const text = message.toLowerCase();
+
+    const findings = [];
+
+    const rules = [
+        {
+            pattern: /\b(urgent|immediately|act now|right now|within \d+ hours?)\b/i,
+            description: "The message creates urgency or pressure."
+        },
+        {
+            pattern: /\b(otp|one[- ]time password|verification code)\b/i,
+            description: "The message mentions an OTP or verification code."
+        },
+        {
+            pattern: /\b(password|pin|cvv|bank details|card details)\b/i,
+            description: "The message requests or mentions sensitive account information."
+        },
+        {
+            pattern: /\b(prize|winner|won|lottery|reward|gift)\b/i,
+            description: "The message mentions an unexpected prize or reward."
+        },
+        {
+            pattern: /\b(click here|open this link|tap here|verify your account)\b/i,
+            description: "The message encourages clicking a link or verifying an account."
+        },
+        {
+            pattern: /\b(send money|transfer money|payment required|pay now|processing fee)\b/i,
+            description: "The message requests money or a payment."
+        },
+        {
+            pattern: /\b(account blocked|account suspended|will be closed|legal action)\b/i,
+            description: "The message uses threats or account-related pressure."
+        },
+        {
+            pattern: /\b(unknown number|claim now|limited offer|free gift)\b/i,
+            description: "The message uses unexpected offers or claims."
+        }
+    ];
+
+    rules.forEach(function(rule) {
+        if(rule.pattern.test(text)) {
+            findings.push(rule.description);
+        }
+    });
+
+    const links = message.match(/https?:\/\/[^\s]+|www\.[^\s]+/gi) || [];
+
+    if(links.length > 0) {
+        findings.push(
+            "The message contains website links. Verify them independently before opening."
+        );
+    }
+
+    const score = Math.min(findings.length * 15, 100);
+
+    let risk = "Low";
+    let riskClass = "risk-low";
+
+    if(score >= 60) {
+        risk = "High";
+        riskClass = "risk-high";
+    } else if(score >= 30) {
+        risk = "Medium";
+        riskClass = "risk-medium";
+    }
+
+    if(findings.length === 0) {
+        findings.push("No warning signs from the basic message rules were detected.");
+    }
+
+    const list = findings.map(item =>
+        `<li>${escapeHTML(item)}</li>`
+    ).join("");
+
+    display(`
+        <h3 class="${riskClass}">${risk} Risk Indicators</h3>
+
+        <p><strong>Analysis score:</strong> ${score}/100</p>
+
+        <p><strong>Findings:</strong></p>
+
+        <ul>${list}</ul>
+
+        <p><strong>Recommendation:</strong>
+        Independently verify the sender. Never share an OTP, password or banking information in response to an unexpected message.</p>
+
+        <p><strong>Important:</strong>
+        This is a rule-based educational assessment, not a confirmed scam verdict.
+        A low score does not guarantee that a message is genuine.</p>
+    `);
+
+    saveScan("Message", message, score, risk, findings);
+}
+
+
+/* ==================================
+   4. CYBER SAFETY QUIZ
+================================== */
+
+const quizQuestions = [
+
+    {
+        question: "What should you do before opening an unfamiliar link?",
+        options: [
+            "Open it immediately",
+            "Check the website address carefully",
+            "Share it with everyone",
+            "Enter your password"
+        ],
+        answer: 1,
+        explanation: "Always inspect unfamiliar links before opening them."
+    },
+
+    {
+        question: "Should you share your OTP with someone who calls unexpectedly?",
+        options: [
+            "Yes",
+            "Only with strangers",
+            "No",
+            "Only if they sound official"
+        ],
+        answer: 2,
+        explanation: "Never share your OTP with another person."
+    },
+
+    {
+        question: "Which is a common warning sign of a scam?",
+        options: [
+            "An unexpected prize with an urgent payment request",
+            "A known school website",
+            "A saved contact",
+            "A normal news article"
+        ],
+        answer: 0,
+        explanation: "Unexpected prizes combined with payment pressure can be suspicious."
+    },
+
+    {
+        question: "What does HTTPS indicate?",
+        options: [
+            "The website is always genuine",
+            "The connection is encrypted",
+            "The website cannot be hacked",
+            "The website is government approved"
+        ],
+        answer: 1,
+        explanation: "HTTPS encrypts the connection, but does not guarantee trustworthiness."
+    },
+
+    {
+        question: "What should you do if a message asks for your banking password?",
+        options: [
+            "Reply with the password",
+            "Click its link",
+            "Ignore the request and verify through official channels",
+            "Forward the message"
+        ],
+        answer: 2,
+        explanation: "Never provide banking passwords through unexpected messages."
+    }
+
+];
+
+let currentQuestion = 0;
+let quizScore = 0;
+let answered = false;
+
+const questionElement = document.getElementById("quizQuestion");
+const optionsElement = document.getElementById("quizOptions");
+const progressElement = document.getElementById("quizProgress");
+const scoreElement = document.getElementById("quizScore");
+const progressBar = document.getElementById("quizProgressBar");
+const feedbackElement = document.getElementById("quizFeedback");
+
+const nextButton = document.getElementById("nextQuestionBtn");
+const restartButton = document.getElementById("restartQuizBtn");
+
+function loadQuestion() {
+
+    const item = quizQuestions[currentQuestion];
+
+    answered = false;
+
+    questionElement.textContent = item.question;
+
+    progressElement.textContent =
+        `Question ${currentQuestion + 1} of ${quizQuestions.length}`;
+
+    scoreElement.textContent = `Score: ${quizScore}`;
+
+    progressBar.style.width =
+        `${((currentQuestion + 1) / quizQuestions.length) * 100}%`;
+
+    feedbackElement.textContent = "";
+
+    nextButton.hidden = true;
+    restartButton.hidden = true;
+
+    optionsElement.innerHTML = "";
+
+    item.options.forEach(function(option, index) {
+
+        const button = document.createElement("button");
+
+        button.className = "quiz-option";
+        button.textContent = option;
+
+        button.addEventListener("click", function() {
+            selectAnswer(index);
+        });
+
+        optionsElement.appendChild(button);
+    });
+}
+
+function selectAnswer(selectedIndex) {
+
+    if(answered) return;
+
+    answered = true;
+
+    const item = quizQuestions[currentQuestion];
+
+    const buttons = optionsElement.querySelectorAll("button");
+
+    buttons.forEach(function(button, index) {
+
+        button.disabled = true;
+
+        if(index === item.answer) {
+            button.classList.add("correct");
+        }
+
+        if(index === selectedIndex && selectedIndex !== item.answer) {
+            button.classList.add("incorrect");
+        }
+    });
+
+    if(selectedIndex === item.answer) {
+        quizScore++;
+
+        feedbackElement.textContent =
+            "Correct! " + item.explanation;
+    } else {
+        feedbackElement.textContent =
+            "Not quite. " + item.explanation;
+    }
+
+    scoreElement.textContent = `Score: ${quizScore}`;
+
+    if(currentQuestion < quizQuestions.length - 1) {
+        nextButton.hidden = false;
+    } else {
+        showFinalScore();
+    }
+}
+
+function showFinalScore() {
+
+    questionElement.textContent = "Quiz Completed!";
+
+    progressElement.textContent = "All questions completed";
+
+    progressBar.style.width = "100%";
+
+    feedbackElement.textContent =
+        `Your final score is ${quizScore} out of ${quizQuestions.length}.`;
+
+    nextButton.hidden = true;
+    restartButton.hidden = false;
+}
+
+nextButton.addEventListener("click", function() {
+
+    if(currentQuestion < quizQuestions.length - 1) {
+        currentQuestion++;
+        loadQuestion();
+    }
+});
+
+restartButton.addEventListener("click", function() {
+
+    currentQuestion = 0;
+    quizScore = 0;
+    answered = false;
+
+    loadQuestion();
+});
+
+
+/* ==================================
+   5. INITIALIZE CYBERSHIELD
+================================== */
+
+renderHistory();
+updateDashboard();
+loadQuestion();
+
+console.log("CyberShield successfully initialized!");
+
+</script>
 
 </body>
 </html>
