@@ -1,0 +1,631 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberShield | Digital Safety</title>
+
+<style>
+:root {
+    --bg:#07111f;
+    --surface:#0d1b2d;
+    --border:#203650;
+    --text:#edf5ff;
+    --muted:#91a4bb;
+    --cyan:#39d9e8;
+    --green:#43d6a0;
+    --red:#ff657d;
+    --yellow:#ffca69;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+    line-height:1.6;
+}
+
+a {color:inherit;text-decoration:none;}
+
+.navbar {
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:#091727;
+    border-bottom:1px solid var(--border);
+    padding:18px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:18px;
+}
+
+.brand {
+    font-size:25px;
+    font-weight:bold;
+}
+
+.brand span {color:var(--cyan);}
+
+nav {
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+nav a {
+    color:var(--muted);
+    font-size:13px;
+}
+
+nav a:hover {color:var(--cyan);}
+
+.hero {
+    min-height:550px;
+    padding:90px 9%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:40px;
+    background:radial-gradient(circle at 80% 40%,#12304b 0%,transparent 40%);
+}
+
+.hero-content {max-width:650px;}
+
+.eyebrow {
+    color:var(--cyan);
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:3px;
+}
+
+h1 {
+    font-size:clamp(40px,6vw,68px);
+    line-height:1.1;
+    margin:20px 0;
+}
+
+h1 span,.section-heading h2 span {color:var(--cyan);}
+
+.hero p,.section-heading p {
+    color:var(--muted);
+}
+
+.hero-buttons {
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:30px;
+}
+
+.btn {
+    display:inline-block;
+    padding:12px 20px;
+    border:0;
+    border-radius:7px;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btn:hover {transform:translateY(-2px);}
+
+.primary {
+    background:var(--cyan);
+    color:#061522;
+}
+
+.secondary {
+    background:#142941;
+    color:white;
+    border:1px solid var(--border);
+}
+
+.danger {
+    background:#421c2a;
+    color:var(--red);
+}
+
+.hero-note {
+    margin-top:30px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.hero-visual {
+    width:300px;
+    height:300px;
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
+}
+
+.shield-circle {
+    width:220px;
+    height:220px;
+    border:2px solid var(--cyan);
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    box-shadow:0 0 70px #39d9e822;
+}
+
+.shield {
+    color:var(--cyan);
+    font-size:120px;
+}
+
+.section {
+    padding:80px 9%;
+}
+
+.section-heading {margin-bottom:30px;}
+
+.section-heading h2 {
+    font-size:clamp(30px,4vw,42px);
+    margin:12px 0;
+}
+
+.dashboard-banner,.history-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.dashboard-banner {
+    padding:17px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+}
+
+.active-label {
+    color:var(--green);
+    font-size:12px;
+}
+
+.stats-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.stat-card,.tool-card,.history-panel,.tip-card {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:25px;
+}
+
+.stat-card h3 {
+    font-size:34px;
+    margin:10px 0;
+}
+
+.stat-card p {
+    color:var(--muted);
+    font-size:13px;
+}
+
+.stat-icon {
+    color:var(--cyan);
+    font-size:24px;
+}
+
+.warning {color:var(--yellow);}
+
+.scanner-section {background:#091727;}
+
+label {
+    display:block;
+    margin-bottom:12px;
+    font-weight:bold;
+    font-size:13px;
+}
+
+input,textarea {
+    width:100%;
+    background:#071522;
+    color:white;
+    border:1px solid var(--border);
+    padding:14px;
+    border-radius:7px;
+    outline:none;
+    font:inherit;
+}
+
+input:focus,textarea:focus {border-color:var(--cyan);}
+
+textarea {
+    resize:vertical;
+    min-height:140px;
+}
+
+.input-row {
+    display:flex;
+    gap:12px;
+}
+
+.helper {
+    color:var(--muted);
+    font-size:11px;
+    margin-top:10px;
+}
+
+.input-footer {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.result-box {
+    display:none;
+    margin-top:22px;
+    padding:20px;
+    background:#071522;
+    border:1px solid var(--border);
+    border-radius:8px;
+    overflow-wrap:anywhere;
+}
+
+.result-box.show {display:block;}
+
+.result-box h3 {margin-bottom:10px;}
+
+.result-box p {
+    color:var(--muted);
+    font-size:13px;
+    margin-top:10px;
+}
+
+.result-box ul {
+    padding-left:20px;
+    margin-top:10px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.risk-high {color:var(--red)!important;}
+.risk-medium {color:var(--yellow)!important;}
+.risk-low {color:var(--green)!important;}
+
+.quiz-top {
+    display:flex;
+    justify-content:space-between;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.progress-track {
+    height:5px;
+    background:var(--border);
+    margin:18px 0 25px;
+    border-radius:5px;
+    overflow:hidden;
+}
+
+#quizProgressBar {
+    height:100%;
+    width:20%;
+    background:var(--cyan);
+    transition:.3s;
+}
+
+.quiz-card h3 {margin-bottom:20px;}
+
+.quiz-options {
+    display:grid;
+    gap:10px;
+}
+
+.quiz-option {
+    padding:14px;
+    background:#071522;
+    color:white;
+    border:1px solid var(--border);
+    border-radius:7px;
+    text-align:left;
+    cursor:pointer;
+}
+
+.quiz-option:hover:not(:disabled) {border-color:var(--cyan);}
+.quiz-option.correct {border-color:var(--green);color:var(--green);}
+.quiz-option.incorrect {border-color:var(--red);color:var(--red);}
+
+#quizFeedback {
+    margin:18px 0;
+    color:var(--muted);
+    font-size:13px;
+}
+
+#nextQuestionBtn,#restartQuizBtn {margin-top:10px;}
+
+.history-item {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    padding:17px 0;
+    border-top:1px solid var(--border);
+}
+
+.history-item p {
+    font-size:13px;
+    overflow-wrap:anywhere;
+}
+
+.history-meta {
+    color:var(--muted);
+    font-size:11px;
+    margin-top:5px;
+}
+
+.history-badge {
+    padding:5px 9px;
+    border-radius:5px;
+    font-size:10px;
+    font-weight:bold;
+    white-space:nowrap;
+}
+
+.badge-high {color:var(--red);background:#421c2a;}
+.badge-medium {color:var(--yellow);background:#40351c;}
+.badge-low {color:var(--green);background:#123c32;}
+
+.empty-state {
+    color:var(--muted);
+    padding:20px 0;
+    font-size:13px;
+}
+
+.tips-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.tip-card span {color:var(--cyan);}
+.tip-card h3 {margin:12px 0;}
+.tip-card p {color:var(--muted);font-size:13px;}
+
+footer {
+    text-align:center;
+    padding:45px 9%;
+    border-top:1px solid var(--border);
+}
+
+footer p {
+    color:var(--muted);
+    font-size:12px;
+    margin-top:10px;
+}
+
+[hidden] {display:none!important;}
+
+@media(max-width:900px) {
+    .navbar {align-items:flex-start;flex-direction:column;}
+    .stats-grid {grid-template-columns:repeat(2,1fr);}
+    .hero-visual {transform:scale(.8);}
+}
+
+@media(max-width:650px) {
+    .hero {
+        flex-direction:column;
+        align-items:flex-start;
+        padding:65px 7%;
+    }
+    .hero-visual {
+        align-self:center;
+        transform:scale(.75);
+    }
+    .section {padding:60px 7%;}
+    .stats-grid,.tips-grid {grid-template-columns:1fr;}
+    .input-row {flex-direction:column;}
+    .input-footer {align-items:flex-start;}
+    .dashboard-banner,.history-header {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="#home" class="brand">◈ Cyber<span>Shield</span></a>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#url-scanner">URL Scanner</a>
+        <a href="#message-analyzer">Message Analyzer</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#history">History</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="eyebrow">YOUR DIGITAL SAFETY COMPANION</span>
+        <h1>Stay Safe in the <span>Digital World.</span></h1>
+        <p>Identify warning signs in suspicious URLs and scam-like messages while improving your cybersecurity awareness.</p>
+        <div class="hero-buttons">
+            <a href="#url-scanner" class="btn primary">Scan a URL ↗</a>
+            <a href="#message-analyzer" class="btn secondary">Analyze a Message</a>
+        </div>
+        <div class="hero-note">◈ Think Before You Click.</div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="shield-circle">
+            <div class="shield">⬡</div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="dashboard">
+    <div class="section-heading">
+        <span class="eyebrow">CYBERSHIELD INTELLIGENCE</span>
+        <h2>Your Security <span>Overview</span></h2>
+        <p>Monitor your scanning activity and understand your results.</p>
+    </div>
+
+    <div class="dashboard-banner">
+        <span>◈ Protection Dashboard</span>
+        <span class="active-label">● Active — Local Analysis</span>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-icon">▤</span>
+            <h3 id="totalScans">0</h3>
+            <p>Total Scans</p>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon warning">⚠</span>
+            <h3 id="highRisk">0</h3>
+            <p>High Risk Results</p>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">↗</span>
+            <h3 id="urlScans">0</h3>
+            <p>URL Scans</p>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">✉</span>
+            <h3 id="messageScans">0</h3>
+            <p>Message Scans</p>
+        </div>
+    </div>
+</section>
+
+<section class="section scanner-section" id="url-scanner">
+    <div class="section-heading">
+        <span class="eyebrow">01 / LINK SECURITY</span>
+        <h2>URL <span>Scanner</span></h2>
+        <p>Check a URL for common suspicious characteristics.</p>
+    </div>
+
+    <div class="tool-card">
+        <label for="urlInput">Enter website URL</label>
+        <div class="input-row">
+            <input id="urlInput" placeholder="https://example.com">
+            <button class="btn primary" id="scanUrlBtn">Analyze URL ↗</button>
+        </div>
+        <p class="helper">Enter a website address or domain name.</p>
+        <div id="urlResult" class="result-box" aria-live="polite"></div>
+    </div>
+</section>
+
+<section class="section scanner-section" id="message-analyzer">
+    <div class="section-heading">
+        <span class="eyebrow">02 / MESSAGE SECURITY</span>
+        <h2>Message <span>Analyzer</span></h2>
+        <p>Identify common warning signs in suspicious messages.</p>
+    </div>
+
+    <div class="tool-card">
+        <label for="messageInput">Paste a message to analyze</label>
+        <textarea id="messageInput" maxlength="5000" placeholder="Paste a suspicious message here..."></textarea>
+        <div class="input-footer">
+            <span class="helper">Do not enter passwords, OTPs or private information.</span>
+            <button class="btn primary" id="analyzeMessageBtn">Analyze Message ↗</button>
+        </div>
+        <div id="messageResult" class="result-box" aria-live="polite"></div>
+    </div>
+</section>
+
+<section class="section" id="quiz">
+    <div class="section-heading">
+        <span class="eyebrow">03 / TEST YOUR KNOWLEDGE</span>
+        <h2>Cyber Safety <span>Quiz</span></h2>
+        <p>Test your knowledge of everyday online safety.</p>
+    </div>
+
+    <div class="tool-card quiz-card">
+        <div class="quiz-top">
+            <span id="quizProgress">Question 1 of 5</span>
+            <span id="quizScore">Score: 0</span>
+        </div>
+        <div class="progress-track"><div id="quizProgressBar"></div></div>
+        <h3 id="quizQuestion">Loading question...</h3>
+        <div id="quizOptions" class="quiz-options"></div>
+        <p id="quizFeedback" aria-live="polite"></p>
+        <button id="nextQuestionBtn" class="btn primary" hidden>Next Question →</button>
+        <button id="restartQuizBtn" class="btn secondary" hidden>Restart Quiz</button>
+    </div>
+</section>
+
+<section class="section" id="history">
+    <div class="section-heading">
+        <span class="eyebrow">04 / YOUR ACTIVITY</span>
+        <h2>Scan <span>History</span></h2>
+        <p>Review your recent URL and message analysis.</p>
+    </div>
+
+    <div class="history-panel">
+        <div class="history-header">
+            <h3>Recent Activity</h3>
+            <button id="clearHistoryBtn" class="btn danger">Clear History</button>
+        </div>
+        <div id="historyList">
+            <p class="empty-state">No scans yet.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section scanner-section">
+    <div class="section-heading">
+        <span class="eyebrow">STAY INFORMED</span>
+        <h2>Think Before <span>You Click.</span></h2>
+    </div>
+    <div class="tips-grid">
+        <div class="tip-card">
+            <span>01</span>
+            <h3>Verify Links</h3>
+            <p>Check website addresses carefully before opening unfamiliar links.</p>
+        </div>
+        <div class="tip-card">
+            <span>02</span>
+            <h3>Protect Information</h3>
+            <p>Never share passwords, OTPs or banking details through suspicious messages.</p>
+        </div>
+        <div class="tip-card">
+            <span>03</span>
+            <h3>Question Urgency</h3>
+            <p>Be careful with unexpected rewards, threats and urgent payment requests.</p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <a href="#home" class="brand">◈ Cyber<span>Shield</span></a>
+    <p>Building awareness for a safer digital world.</p>
+    <p>Educational prototype · Rule-based local analysis · © 2026 CyberShield</p>
+</footer>
+
+<script src="js/history.js"></script>
+<script src="js/app.js"></script>
+<script src="js/messageScanner.js"></script>
+<script src="js/quiz.js"></script>
+
+</body>
+</html>
