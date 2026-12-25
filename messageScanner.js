@@ -1,165 +1,115 @@
 
-document.addEventListener("DOMContentLoaded", () => {
-    const messageInput = document.getElementById("messageInput");
-    const analyzeButton = document.getElementById("analyzeMessageBtn");
-    const resultBox = document.getElementById("messageResult");
+const messageInput = document.getElementById("messageInput");
+const analyzeMessageButton = document.getElementById("analyzeMessageBtn");
+const messageResult = document.getElementById("messageResult");
 
-    analyzeButton.addEventListener("click", analyzeMessage);
+function showMessageResult(html) {
+    messageResult.innerHTML = html;
+    messageResult.classList.add("show");
+}
 
-    function analyzeMessage() {
-        const message = messageInput.value.trim();
+function analyzeMessage() {
+    const message = messageInput.value.trim();
 
-        resultBox.className = "result-box show";
-
-        if (!message) {
-            resultBox.innerHTML =
-                "<h3>Input Required</h3><p>Please enter a message to analyze.</p>";
-            return;
-        }
-
-        if (message.length < 15) {
-            resultBox.innerHTML =
-                "<h3>Message Too Short</h3><p>Please enter at least 15 characters for analysis.</p>";
-            return;
-        }
-
-        if (message.length > 5000) {
-            resultBox.innerHTML =
-                "<h3>Message Too Long</h3><p>Please keep the message under 5000 characters.</p>";
-            return;
-        }
-
-        const text = message.toLowerCase();
-        let score = 0;
-        const findings = [];
-
-        function addFinding(points, explanation) {
-            score += points;
-            findings.push(explanation);
-        }
-
-        const urgency = [
-            "urgent",
-            "immediately",
-            "act now",
-            "limited time",
-            "within 24 hours",
-            "expires today",
-            "final warning"
-        ];
-
-        const sensitive = [
-            "password",
-            "otp",
-            "one time password",
-            "pin number",
-            "cvv",
-            "bank details"
-        ];
-
-        const payments = [
-            "send money",
-            "transfer money",
-            "pay now",
-            "payment required",
-            "processing fee",
-            "pay immediately"
-        ];
-
-        const rewards = [
-            "you won",
-            "congratulations",
-            "free gift",
-            "claim your prize",
-            "lottery winner",
-            "cash reward"
-        ];
-
-        const threats = [
-            "account suspended",
-            "account blocked",
-            "legal action",
-            "police case",
-            "account will be closed"
-        ];
-
-        if (urgency.some(word => text.includes(word))) {
-            addFinding(15, "Urgent or pressure-based language was detected.");
-        }
-
-        if (sensitive.some(word => text.includes(word))) {
-            addFinding(25, "The message refers to sensitive information such as passwords or OTPs.");
-        }
-
-        if (payments.some(word => text.includes(word))) {
-            addFinding(20, "The message contains a payment or money-transfer request.");
-        }
-
-        if (/https?:\/\/|www\./i.test(message)) {
-            addFinding(15, "The message contains a web link.");
-        }
-
-        if (/bit\.ly|tinyurl\.com|t\.co|cutt\.ly|rb\.gy/i.test(text)) {
-            addFinding(15, "A known shortened link was detected.");
-        }
-
-        if (rewards.some(word => text.includes(word))) {
-            addFinding(15, "Unexpected reward or prize language was detected.");
-        }
-
-        if (threats.some(word => text.includes(word))) {
-            addFinding(15, "Threatening or account-suspension language was detected.");
-        }
-
-        if (/download|install this app|open attachment/i.test(text)) {
-            addFinding(10, "The message encourages downloading or installing something.");
-        }
-
-        score = Math.min(score, 100);
-
-        const level = score >= 50 ? "HIGH" :
-            score >= 25 ? "MEDIUM" : "LOW";
-
-        const levelClass = "risk-" + level.toLowerCase();
-
-        const recommendations = level === "HIGH"
-            ? [
-                "Do not respond or follow the instructions.",
-                "Never share OTPs, passwords or banking information.",
-                "Verify the message through the official organization."
-            ]
-            : level === "MEDIUM"
-            ? [
-                "Check the sender's identity.",
-                "Avoid clicking unfamiliar links.",
-                "Verify any payment or account-related request independently."
-            ]
-            : [
-                "No major warning signs were detected by these rules.",
-                "Unexpected messages should still be verified independently."
-            ];
-
-        const findingHTML = findings.length
-            ? findings.map(item => `<li>${escapeHTML(item)}</li>`).join("")
-            : "<li>No suspicious characteristics were detected by the current rules.</li>";
-
-        resultBox.innerHTML = `
-            <h3 class="${levelClass}">${level} RISK · ${score}/100</h3>
-            <p><strong>Analysis completed.</strong></p>
-            <p><strong>Detected warning signs:</strong></p>
-            <ul>${findingHTML}</ul>
-            <p><strong>Recommendations:</strong></p>
-            <ul>
-                ${recommendations.map(item => `<li>${escapeHTML(item)}</li>`).join("")}
-            </ul>
-            <p>This is an educational rule-based assessment, not a verified scam detection result.</p>
-        `;
-
-        saveScan({
-            type: "MESSAGE",
-            input: message,
-            score: score,
-            level: level
-        });
+    if (!message) {
+        showMessageResult(`
+            <h3 class="risk-medium">Please enter a message.</h3>
+            <p>Paste a message to check for common warning signs.</p>
+        `);
+        return;
     }
-});
+
+    if (message.length < 10) {
+        showMessageResult(`
+            <h3 class="risk-medium">Message is too short.</h3>
+            <p>Please enter a longer message for analysis.</p>
+        `);
+        return;
+    }
+
+    const text = message.toLowerCase();
+    const findings = [];
+
+    const rules = [
+        {
+            pattern: /\b(urgent|immediately|act now|right now|within \d+ hours?)\b/i,
+            description: "The message creates urgency or pressure."
+        },
+        {
+            pattern: /\b(otp|one[- ]time password|verification code)\b/i,
+            description: "The message mentions an OTP or verification code."
+        },
+        {
+            pattern: /\b(password|pin|cvv|bank details|card details)\b/i,
+            description: "The message requests or mentions sensitive account information."
+        },
+        {
+            pattern: /\b(prize|winner|won|lottery|reward|gift)\b/i,
+            description: "The message mentions an unexpected prize or reward."
+        },
+        {
+            pattern: /\b(click here|open this link|tap here|verify your account)\b/i,
+            description: "The message encourages clicking a link or verifying an account."
+        },
+        {
+            pattern: /\b(send money|transfer money|payment required|pay now|processing fee)\b/i,
+            description: "The message requests money or a payment."
+        },
+        {
+            pattern: /\b(account blocked|account suspended|will be closed|legal action)\b/i,
+            description: "The message uses threats or account-related pressure."
+        },
+        {
+            pattern: /\b(unknown number|claim now|limited offer|free gift)\b/i,
+            description: "The message uses unexpected offers or claims."
+        }
+    ];
+
+    rules.forEach(function (rule) {
+        if (rule.pattern.test(text)) {
+            findings.push(rule.description);
+        }
+    });
+
+    const links = message.match(/https?:\/\/[^\s]+|www\.[^\s]+/gi) || [];
+
+    if (links.length > 0) {
+        findings.push("The message contains one or more website links. Verify them independently before opening.");
+    }
+
+    const score = Math.min(findings.length * 15, 100);
+
+    let risk = "Low";
+    let riskClass = "risk-low";
+
+    if (score >= 60) {
+        risk = "High";
+        riskClass = "risk-high";
+    } else if (score >= 30) {
+        risk = "Medium";
+        riskClass = "risk-medium";
+    }
+
+    if (findings.length === 0) {
+        findings.push("No warning signs from the basic message rules were detected.");
+    }
+
+    const findingsHTML = findings.map(item =>
+        `<li>${escapeHTML(item)}</li>`
+    ).join("");
+
+    showMessageResult(`
+        <h3 class="${riskClass}">${risk} Risk Indicators</h3>
+        <p><strong>Analysis score:</strong> ${score}/100</p>
+        <p><strong>Findings:</strong></p>
+        <ul>${findingsHTML}</ul>
+        <p><strong>Recommendation:</strong> Independently verify the sender. Never share an OTP, password or banking information in response to an unexpected message.</p>
+        <p><strong>Important:</strong> This is a rule-based educational assessment, not a confirmed scam verdict. A low score does not guarantee that a message is genuine.</p>
+    `);
+
+    saveScan("Message", message, score, risk, findings);
+}
+
+if (analyzeMessageButton) {
+    analyzeMessageButton.addEventListener("click", analyzeMessage);
+}
